@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-palette="green">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOAH | UWC 【All Aboard】慈善拍卖 线上预展与捐献拍品登记</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an evening sale at a great auction house — hushed, confident, editorial
+   IDEA: the online lot pages of an evening sale: oversized serif, lot numbers as display type, objects on grey sweep
+   PICTURE: the Inoue Manji vase floor-to-ceiling in the hero, then each lot as a full-width editorial spread
+   COLOUR and TYPE: a deep ground (midnight navy, or ink green via data-palette) with warm ivory type and champagne-gold hairlines; lot photos sit as lit grey vitrines; Cormorant Garamond + Noto Serif SC display, Noto Sans SC light body
+   LAYOUT: split hero, sale info bar, alternating lot spreads, full-screen lot viewer, register and donate, owner-only back office */
+:root{color-scheme:dark;--bg:#0c1a31;--deep:#081326;--card:#11223e;--ink:#efe8da;--soft:#a9b4c6;--line:#efe8da24;--gold:#c9a66b;--photo:#e6e4e5}
+:root[data-palette=green]{--bg:#0e2620;--deep:#0a1c17;--card:#14322a;--soft:#a7bbb2;--line:#efe8da22}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+.lbl{font:500 12px/1.4 "Noto Sans SC",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(4vw,18px)}
+.hair{height:1px;background:var(--line);border:0;margin:0}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:64px;gap:12px}
+.mark{display:flex;align-items:center;gap:14px;font:400 18px/1 "Cormorant Garamond",serif}
+.mark img{display:block;height:22px;width:auto}
+.mark span{color:var(--gold)}
+.title{font:italic 400 22px/1 "Cormorant Garamond",serif;white-space:nowrap}
+.right{display:flex;justify-content:flex-end;align-items:center;gap:4px}
+nav{display:flex;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;font-size:13px;letter-spacing:.06em;padding:0 12px;min-height:44px;display:flex;align-items:center;color:var(--soft)}
+nav a:hover,nav a:focus-visible{color:var(--ink);outline:none}
+#nav-admin{display:none;color:var(--gold)}
+.lang{display:flex;border:1px solid var(--line);margin-left:8px;flex:none}
+.lang button{font:500 12px/1 "Noto Sans SC",sans-serif;letter-spacing:.08em;background:none;border:0;color:var(--soft);min-width:44px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:2px solid var(--gold)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:calc(100svh - 64px)}
+.hero .copy{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(32px,5vw,72px) max(4vw,18px) clamp(28px,4vw,56px)}
+.hero h1{color:var(--gold);font:italic 400 clamp(64px,10vw,152px)/.88 "Cormorant Garamond",serif;letter-spacing:-.01em;margin:22px 0 14px}
+.hero .zh{font:400 clamp(22px,2.4vw,34px)/1.3 "Noto Serif SC",serif;letter-spacing:.14em}
+.hero .tag{font:italic 400 clamp(19px,1.7vw,23px)/1.45 "Cormorant Garamond",serif;color:var(--soft);margin:18px 0 0;max-width:30em}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;border-top:1px solid var(--line);margin-top:40px}
+.facts div{padding:16px 22px 0 0}
+.facts div+div{padding-left:22px;border-left:1px solid var(--line)}
+.facts b{display:block;font:400 clamp(16px,1.5vw,22px)/1.3 "Noto Serif SC","Cormorant Garamond",serif;margin-top:6px;white-space:nowrap}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{appearance:none;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:400 14px/1 "Noto Sans SC",sans-serif;letter-spacing:.08em;padding:0 26px;min-height:50px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.line{background:transparent;color:var(--ink)}.btn.line:hover{background:var(--ink);color:var(--bg)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+.hero .pic{position:relative;background:var(--photo);display:grid;place-items:center;overflow:hidden}
+.hero .pic img{width:82%;max-height:78%;object-fit:contain}
+.hero .pic figcaption{position:absolute;left:24px;bottom:20px;right:24px;display:flex;justify-content:space-between;font-size:13px;color:#55544f;gap:12px}
+.bar{border-block:1px solid var(--line);overflow:hidden}
+.bar .wrap{display:flex;gap:28px;justify-content:space-between;flex-wrap:wrap;padding-block:16px;font:italic 400 19px/1.4 "Cormorant Garamond","Noto Serif SC",serif;color:var(--soft)}
+:lang(zh-CN) .bar .wrap{font:400 15px/1.4 "Noto Serif SC",serif;letter-spacing:.12em}
+.sec{padding-block:clamp(64px,9vw,132px)}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+.shead h2{font:400 clamp(44px,6.4vw,92px)/.95 "Cormorant Garamond","Noto Serif SC",serif}
+:lang(zh-CN) .shead h2{font-family:"Noto Serif SC",serif;font-size:clamp(36px,4.8vw,64px);line-height:1.15;letter-spacing:.06em}
+.shead p{margin:0;color:var(--soft);max-width:36em;justify-self:end}
+.lot{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:clamp(28px,4vw,56px);border-top:1px solid var(--line)}
+.lot:nth-child(even) .ph{order:2}
+.lot .ph{background:var(--photo);aspect-ratio:5/4;display:grid;place-items:center;cursor:zoom-in;border:0;padding:0;overflow:hidden}
+.lot .ph img{width:76%;height:82%;object-fit:contain;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.lot .ph:hover img{transform:scale(1.04)}
+.lot .ph:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.no{font:400 clamp(72px,9vw,128px)/.8 "Cormorant Garamond",serif;color:var(--gold);font-variant-numeric:lining-nums}.steps b,.facts b,.bar{font-variant-numeric:lining-nums}
+.lot h3{font:400 clamp(26px,2.6vw,36px)/1.2 "Noto Serif SC","Cormorant Garamond",serif;margin:22px 0 6px}
+:lang(en) .lot h3{font-family:"Cormorant Garamond",serif;font-size:clamp(28px,2.8vw,40px);line-height:1.1}
+.lot .by{font:italic 400 20px/1.4 "Cormorant Garamond","Noto Serif SC",serif;color:var(--soft)}
+.lot .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;margin:24px 0;padding-block:16px;border-block:1px solid var(--line);font-size:14px}
+.lot .meta dt{color:var(--soft)}.lot .meta dd{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.tlink{background:none;border:0;padding:0;font:400 14px/1 "Noto Sans SC",sans-serif;letter-spacing:.08em;color:var(--ink);min-height:44px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none;border-bottom:1px solid var(--ink)}
+.tlink:hover{color:var(--gold);border-color:var(--gold)}
+.tlink:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}
+.view{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);height:100%}
+.view .ph{background:var(--photo);display:grid;place-items:center;position:relative}
+.view .ph img{width:80%;max-height:80%;object-fit:contain}
+.view .tx{overflow:auto;padding:clamp(28px,4vw,64px)}
+.vbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.vbar .ctl{display:flex;gap:6px}
+.ico{width:44px;height:44px;border:1px solid var(--line);background:none;color:var(--ink);font:400 20px/1 "Cormorant Garamond",serif;cursor:pointer}
+.ico:hover{border-color:var(--ink)}.ico:focus-visible{outline:2px solid var(--gold)}
+.view h3{font:400 clamp(30px,3vw,42px)/1.15 "Noto Serif SC","Cormorant Garamond",serif;margin:10px 0 6px}
+:lang(en) .view h3{font-family:"Cormorant Garamond",serif}
+.view .jp{color:var(--soft);font-size:14px;letter-spacing:.06em}
+.view .by{font:italic 400 21px/1.4 "Cormorant Garamond","Noto Serif SC",serif;color:var(--soft);margin-top:6px}
+.view .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin:26px 0;padding-block:18px;border-block:1px solid var(--line);font-size:14px}
+.view .meta dt{color:var(--soft)}.view .meta dd{margin:0}
+.view p{margin:0 0 16px;max-width:38em}
+:lang(en) .view p{font:400 19px/1.55 "Cormorant Garamond",serif}
+.view .donor{font:italic 400 18px/1 "Cormorant Garamond",serif;color:var(--gold);margin:22px 0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.split h2{font:400 clamp(40px,5.4vw,76px)/1 "Cormorant Garamond",serif;margin:12px 0 22px}
+:lang(zh-CN) .split h2{font-family:"Noto Serif SC",serif;font-size:clamp(32px,4vw,52px);line-height:1.2;letter-spacing:.06em}
+.split p{color:var(--soft);margin:0 0 16px;max-width:34em}
+.steps{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:56px 1fr;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps b{font:400 28px/1 "Cormorant Garamond",serif;color:var(--gold)}
+.panel{background:var(--card);border:1px solid var(--line);padding:clamp(22px,3vw,40px)}
+.panel h3{font:400 24px/1.3 "Noto Serif SC","Cormorant Garamond",serif;margin:10px 0 6px}
+.panel .note{font-size:14px;color:var(--soft);margin:0}
+.internal{display:none;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+form{display:grid;gap:16px;margin-top:16px}
+label{display:grid;gap:6px;font-size:13px;color:var(--soft);letter-spacing:.03em}
+input[type=text],textarea,select{font:300 16px/1.4 "Noto Sans SC",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;min-height:46px;width:100%}
+textarea{min-height:96px;resize:vertical}
+select{background:var(--card)}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none;border-bottom-color:var(--gold)}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label,.inline{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:8px 14px;min-height:44px;color:var(--ink);cursor:pointer;font-size:14px;letter-spacing:0}
+.inline{border:0;padding:0}
+input[type=checkbox]{width:18px;height:18px;accent-color:#c9a66b}
+input[type=file]{font-size:14px;color:var(--soft);min-height:44px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}.thumbs img{width:72px;height:72px;object-fit:cover;background:var(--photo)}
+.msg{font-size:14px;min-height:1.4em;margin:0}.msg.ok{color:#2f7a4f}.msg.err{color:#b3412b}
+.consign{background:var(--deep)}
+.consign .steps,.consign .steps li{border-color:var(--line)}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;border-top:1px solid var(--line)}
+.cats div{padding:18px 18px 0 0}.cats div+div{padding-left:18px;border-left:1px solid var(--line)}
+.cats b{display:block;font:400 21px/1.3 "Noto Serif SC","Cormorant Garamond",serif;margin-bottom:6px}
+.cats span{font-size:14px;color:var(--soft)}
+.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,96px)}
+.about h3{font:400 26px/1.2 "Noto Serif SC","Cormorant Garamond",serif;margin:10px 0 12px}
+.about p{margin:0;color:var(--soft);max-width:34em}
+#admin{display:none}
+.tabs{display:flex;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.tabs button{font:400 15px/1 "Noto Sans SC",sans-serif;min-height:48px;padding:0 18px;border:0;border-bottom:2px solid transparent;background:none;color:var(--soft);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--soft);white-space:nowrap;font-size:12px;letter-spacing:.1em}
+td img{width:56px;height:56px;object-fit:cover;margin:0 4px 4px 0;background:var(--photo)}
+td select{min-height:40px;padding:6px 0;width:auto;border-bottom:1px solid var(--line)}
+.empty{padding:36px;text-align:center;color:var(--soft);border:1px dashed var(--line)}
+footer{border-top:1px solid var(--line);padding:56px 0 64px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+footer .q{font:italic 400 clamp(28px,3.4vw,46px)/1.1 "Cormorant Garamond",serif}
+footer small{color:var(--soft);font-size:13px;display:block;justify-self:end;text-align:right}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0}.hero .pic{order:-1;aspect-ratio:1/1}.lot{grid-template-columns:1fr}.lot:nth-child(even) .ph{order:0}.view{grid-template-columns:1fr;height:auto;min-height:100%}.view .ph{min-height:56vh}dialog{overflow:auto}.split,.about,.shead,footer .wrap{grid-template-columns:1fr}.shead p,footer small{justify-self:start;text-align:left}}
+@media(max-width:640px){.bar .wrap{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}header .wrap{grid-template-columns:auto 1fr}.title{display:none}nav a{padding:0 8px;font-size:12px}.mark{gap:8px}.mark img{height:16px}.facts,.cats{grid-template-columns:1fr}.facts div+div,.cats div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.lot .ph img{transition:none}.lot .ph:hover img{transform:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="mark"><img src="logo/uwc-white.svg" alt="UWC" width="181" height="41"><span>×</span><img src="logo/noah-white.png" alt="NOAH" width="618" height="177"></div>
+  <div class="title">All Aboard</div>
+  <div class="right">
+    <nav aria-label="Sections"><a href="#sale" data-t="navLots">拍品</a><a href="#register" data-t="navReg">预登记</a><a href="#donate" data-t="navDon">捐赠拍品</a><a href="#admin" id="nav-admin" data-t="navAdmin">后台</a></nav>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="zh">中</button><button type="button" data-lang="en">EN</button></div>
+  </div>
+</div></header>
+
+<main>
+<section class="hero">
+  <div class="copy">
+    <div>
+      <div class="lbl" data-t="kicker">UWC × NOAH 慈善晚宴拍卖</div>
+      <h1>All Aboard</h1>
+      <div class="zh">四海同舟 · 托举未来</div>
+      <p class="tag">Every dream deserves a place on board.</p>
+    </div>
+    <div>
+      <div class="facts">
+        <div><span class="lbl" data-t="fDate">日期</span><b data-t="vDate">2027年1月19日</b></div>
+        <div><span class="lbl" data-t="fVenue">地点</span><b data-t="vVenue">香港嘉里酒店</b></div>
+        <div><span class="lbl" data-t="fLots">拍品</span><b data-t="vLots">六件珍藏</b></div>
+      </div>
+      <div class="cta"><a class="btn" href="#sale" data-t="ctaView">浏览拍品</a><a class="btn line" href="#donate" data-t="ctaDon">捐赠拍品</a></div>
+    </div>
+  </div>
+  <figure class="pic" style="margin:0"><img src="img/item20.jpg" alt="Inoue Manji, Vase with Relief Rose Design"><figcaption><span data-t="capHero">拍品 6　井上萬二　青白瓷阳刻蔷薇纹花瓶</span><span>Donated by NOAH</span></figcaption></figure>
+</section>
+
+<div class="bar"><div class="wrap"><span data-t="bar1">慈善晚宴拍卖</span><span data-t="bar2">日本艺术珍藏</span><span data-t="bar3">香港 · 2027年1月19日</span><span data-t="bar4">善款支持世界联合学院</span></div></div>
+
+<section class="sec" id="sale"><div class="wrap">
+  <div class="shead"><h2 data-t="saleH">日本艺术珍藏</h2><p data-t="saleP">六件来自诺亚的捐赠拍品，涵盖书画、漆艺与陶瓷，其中三件出自日本人间国宝之手。</p></div>
+  <div id="lots"></div>
+</div></section>
+
+<section class="sec" id="register" style="padding-top:0"><div class="wrap split">
+  <div>
+    <div class="lbl" data-t="regK">晚宴前预登记</div>
+    <h2 data-t="regH">预登记竞投意向</h2>
+    <p data-t="regP">对某件拍品感兴趣？欢迎在晚宴前预先登记。</p>
+    <ol class="steps"><li><b>1</b><span data-t="s1"></span></li><li><b>2</b><span data-t="s2"></span></li><li><b>3</b><span data-t="s3"></span></li></ol>
+  </div>
+  <div class="panel">
+    <div class="lbl" data-t="guestK">宾客登记</div>
+    <h3 data-t="regFormH">通过企业微信收集表登记</h3>
+    <p class="note" data-t="regFormP"></p>
+    <div class="cta" style="margin-top:22px"><a class="btn" id="link-reg" target="_blank" rel="noopener">打开登记表</a></div>
+    <div class="internal" id="int-reg">
+      <div class="lbl" data-t="staffRegK"></div>
+      <form id="f-reg" novalidate>
+        <label><span data-t="lName"></span><input type="text" id="r-name" autocomplete="off"></label>
+        <label><span data-t="lContact"></span><input type="text" id="r-contact" autocomplete="off"></label>
+        <div><div style="font-size:13px;color:var(--soft);margin-bottom:8px" data-t="lLots"></div><div class="checks" id="r-lots"></div></div>
+        <label><span data-t="lNote"></span><textarea id="r-note"></textarea></label>
+        <div><button class="btn" type="submit" data-t="submitReg"></button></div>
+        <p class="msg" id="r-msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec consign" id="donate"><div class="wrap split">
+  <div>
+    <div class="lbl" data-t="donK"></div>
+    <h2 data-t="donH">捐赠拍品，托举一张船票</h2>
+    <p data-t="donP1"></p>
+    <p data-t="donP2"></p>
+    <div class="cats"><div><b data-t="c1"></b><span data-t="c1d"></span></div><div><b data-t="c2"></b><span data-t="c2d"></span></div><div><b data-t="c3"></b><span data-t="c3d"></span></div></div>
+  </div>
+  <div class="panel">
+    <div class="lbl" data-t="donorK"></div>
+    <h3 data-t="regFormH"></h3>
+    <p class="note" data-t="donFormP"></p>
+    <div class="cta" style="margin-top:22px"><a class="btn" id="link-donate" target="_blank" rel="noopener">打开捐赠登记表</a></div>
+    <div class="internal" id="int-donate">
+      <div class="lbl" data-t="staffDonK"></div>
+      <form id="f-don" novalidate>
+        <label><span data-t="dName"></span><input type="text" id="d-name" autocomplete="off"></label>
+        <label class="inline"><input type="checkbox" id="d-anon"> <span data-t="dAnon"></span></label>
+        <label><span data-t="lContact"></span><input type="text" id="d-contact" autocomplete="off"></label>
+        <label><span data-t="dTitle"></span><input type="text" id="d-title" autocomplete="off"></label>
+        <label><span data-t="dType"></span><select id="d-type"><option value="实物" data-t="o1"></option><option value="权益" data-t="o2"></option><option value="其他" data-t="o3"></option></select></label>
+        <label><span data-t="dDesc"></span><textarea id="d-desc"></textarea></label>
+        <label><span data-t="dValue"></span><input type="text" id="d-value" inputmode="decimal" autocomplete="off"></label>
+        <label id="d-photo-wrap"><span data-t="dPhotos"></span><input type="file" id="d-photos" accept="image/*" multiple></label>
+        <div class="thumbs" id="d-thumbs"></div>
+        <div><button class="btn" type="submit" data-t="submitDon"></button></div>
+        <p class="msg" id="d-msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap about">
+  <div><div class="lbl">About UWC</div><h3 data-t="aU">关于 UWC</h3><p data-t="aUp"></p></div>
+  <div><div class="lbl">About NOAH</div><h3 data-t="aN">关于诺亚</h3><p data-t="aNp"></p></div>
+</div></section>
+
+<section class="sec" id="admin" style="padding-top:0"><div class="wrap">
+  <hr class="hair" style="margin-bottom:48px">
+  <div class="shead" style="margin-bottom:28px"><h2 data-t="admH">后台</h2><p data-t="admP"></p></div>
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap">
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="regs" id="t-regs"></button><button role="tab" aria-selected="false" data-tab="donations" id="t-donations"></button></div>
+    <button class="btn line" id="copy" data-t="copy"></button>
+  </div>
+  <div id="admin-body"><div class="empty" data-t="loading"></div></div>
+  <p class="msg" id="a-msg" role="status"></p>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div><div class="mark" style="margin-bottom:28px"><img src="logo/uwc-white.svg" alt="UWC" width="181" height="41" style="height:30px"><span>×</span><img src="logo/noah-white.png" alt="NOAH" width="618" height="177" style="height:28px"></div><div class="q">Every Flag. Every Language.<br>One Vessel.</div></div><small>UWC International · UWC Changshu China · Li Po Chun UWC of Hong Kong · NOAH<br><span data-t="privacy"></span></small></div></footer>
+
+<dialog id="dlg" aria-label="Lot"><div class="view" id="view"></div></dialog>
+
+<script>
+{
+/* 企业微信收集表链接：创建收集表后，把分享链接粘贴到这里 */
+const LINKS={reg:'https://doc.weixin.qq.com/forms/ADoA4gexAE8AdsAGQYiAAcCNZyFJHz4Wf',donate:'https://doc.weixin.qq.com/forms/ADoA4gexAE8AdsAGQYiAAcCNQDG0Lb0Yf'};
+
+const T={
+zh:{navLots:'拍品',navReg:'预登记',navDon:'捐赠拍品',navAdmin:'后台',kicker:'UWC × NOAH 慈善晚宴拍卖',fDate:'日期',vDate:'2027年1月19日',fVenue:'地点',vVenue:'香港嘉里酒店',fLots:'拍品',vLots:'六件珍藏',ctaView:'浏览拍品',ctaDon:'捐赠拍品',capHero:'拍品 6　井上萬二　青白瓷阳刻蔷薇纹花瓶',
+ bar1:'慈善晚宴拍卖',bar2:'日本艺术珍藏',bar3:'香港 · 2027年1月19日',bar4:'善款支持世界联合学院',saleH:'日本艺术珍藏',saleP:'六件来自诺亚的捐赠拍品，涵盖书画、漆艺与陶瓷，其中三件出自日本人间国宝之手。点击图片可查看完整解说。',
+ regK:'晚宴前预登记',regH:'预登记竞投意向',regP:'对某件拍品感兴趣？欢迎在晚宴前预先登记。登记不构成出价承诺，团队会在拍卖前与您联系，介绍拍品详情与竞投安排。',s1:'选择感兴趣的拍品，留下称呼与联系方式',s2:'团队在晚宴前与您确认竞投方式',s3:'1月19日晚宴现场举牌，或委托竞投',
+ guestK:'宾客登记',regFormH:'通过企业微信收集表登记',regFormP:'用微信即可打开填写，约一分钟。',openReg:'打开登记表',openDon:'打开捐赠登记表',soon:'登记表即将开放',staffRegK:'同事代客户登记 · 仅诺亚同事可见',lName:'客户称呼',lContact:'联系方式（电话 / 微信 / 邮箱）',lLots:'感兴趣的拍品',lNote:'备注（心理价位、竞投方式等，可不填）',submitReg:'提交登记',
+ donK:'拍品征集',donH:'捐赠拍品，托举一张船票',donP1:'本场拍卖的全部拍品均来自爱心捐赠。如果您愿意捐出一件藏品，或一段只能亲身经历的时光，欢迎登记。团队会与您联系，评估并确认是否收录入本场图录。',donP2:'捐赠人可选择以真实姓名或匿名方式列于图录。',c1:'艺术与收藏',c1d:'书画、器物、工艺、珠宝腕表',c2:'体验与权益',c2d:'私宴、旅行、演出、导览、课程',c3:'其他心意',c3d:'与教育、青年或远行相关的物品',
+ donorK:'捐赠人登记',donFormP:'请准备：捐赠人姓名（可匿名）、联系方式、拍品照片与简介。',staffDonK:'同事代捐赠人登记 · 仅诺亚同事可见',dName:'捐赠人姓名',dAnon:'图录中以匿名列示',dTitle:'拍品名称',dType:'类型',o1:'实物 · 艺术与收藏',o2:'权益 · 体验与服务',o3:'其他',dDesc:'拍品简介（来历、作者、尺寸、权益内容与有效期等）',dValue:'参考价值（港币，可不填）',dPhotos:'拍品照片（可多张）',submitDon:'提交捐赠登记',
+ aU:'关于 UWC',aUp:'世界联合学院（UWC）是一所全球性的教育组织，通过跨文化的学习与生活，培养具有同理心、责任感与全球视野的青年，推动更和平、包容与可持续的世界。',aN:'关于诺亚',aNp:'诺亚控股（NOAH）创立于 2005 年，连接全球卓越财富管理机构，服务全球富而有爱的华人家族，以长期主义推动财富向善，支持教育、人才与社会的长期发展。',
+ admH:'后台',admP:'仅页面所有者与编辑可见。此处汇总同事在本页代登记的记录；宾客通过企业微信收集表提交的记录，在收集表的汇总表中查看。',copy:'复制为表格',loading:'正在读取…',privacy:'所提交信息仅用于本次慈善晚宴的拍品征集与竞投联络。',
+ lot:'拍品',view:'查看详情',reg:'预登记这件拍品',bid:'起拍价',tba:'待公布',artist:'作者',period:'年代',medium:'材质',notes:'作品解说',close:'关闭',prev:'上一件',next:'下一件',
+ needReg:'请填写客户称呼与联系方式',needLot:'请至少选择一件拍品',sending:'提交中…',okReg:'已提交，后台已收到这条登记。',okDon:'已提交，后台已收到这条捐赠登记。',fail:'提交未成功，请稍后再试',needDon:'请填写联系方式、拍品名称与简介',uploading:'正在上传照片',
+ tRegs:'预登记',tDons:'捐赠登记',empty:'还没有登记记录。',hTime:'时间',hClient:'客户',hContact:'联系方式',hLots:'感兴趣拍品',hNote:'备注',hBy:'登记同事',hStatus:'状态',hDonor:'捐赠人',hItem:'拍品',hDesc:'简介',hPhotos:'照片',anon:'匿名列示',colleague:'同事',saved:'状态已更新',copied:'已复制，可直接粘贴到 Excel',noCopy:'浏览器未允许复制',readFail:'读取失败'},
+en:{navLots:'Lots',navReg:'Register',navDon:'Donate',navAdmin:'Back office',kicker:'UWC × NOAH Charity Evening Sale',fDate:'Date',vDate:'19 January 2027',fVenue:'Venue',vVenue:'Kerry Hotel Hong Kong',fLots:'Lots',vLots:'Six works',ctaView:'View the lots',ctaDon:'Donate a lot',capHero:'Lot 6　Inoue Manji　Vase with Relief Rose Design',
+ bar1:'Charity Evening Sale',bar2:'Selected Japanese Art',bar3:'Hong Kong · 19 January 2027',bar4:'In support of UWC',saleH:'Selected Japanese Art',saleP:'Six works donated by NOAH — calligraphy, lacquer and ceramics, three of them by Living National Treasures of Japan. Select an image to read the full note.',
+ regK:'Before the evening',regH:'Register your interest',regP:'Interested in a lot? Register before the evening. Registration is not a commitment to bid; our team will be in touch before the sale with details and bidding arrangements.',s1:'Choose the lots you are interested in and leave your contact details',s2:'Our team confirms your bidding arrangements before the evening',s3:'Bid in the room on 19 January, or leave a commission bid',
+ guestK:'For guests',regFormH:'Register via WeCom form',regFormP:'Opens in WeChat and takes about a minute.',openReg:'Open the form',openDon:'Open the donation form',soon:'Form opening soon',staffRegK:'Register for a client · NOAH colleagues only',lName:'Client name',lContact:'Contact (phone / WeChat / email)',lLots:'Lots of interest',lNote:'Notes (price in mind, bidding method — optional)',submitReg:'Submit',
+ donK:'Call for lots',donH:'Donate a lot, give a passage',donP1:'Every lot in this sale is donated. If you would like to give a work from your collection, or an experience that can only be lived, please register. Our team will contact you to review it for inclusion in the catalogue.',donP2:'Donors may be credited by name or remain anonymous.',c1:'Art & collectibles',c1d:'Painting, objects, craft, jewellery and watches',c2:'Experiences',c2d:'Private dinners, travel, performances, tours, classes',c3:'Other gifts',c3d:'Anything tied to education, youth or journeys',
+ donorK:'For donors',donFormP:'Please have ready: donor name (or anonymous), contact details, photos and a short description.',staffDonK:'Register for a donor · NOAH colleagues only',dName:'Donor name',dAnon:'List as anonymous in the catalogue',dTitle:'Lot title',dType:'Type',o1:'Object · art & collectibles',o2:'Experience · service',o3:'Other',dDesc:'Description (provenance, artist, size, what the experience includes, validity)',dValue:'Indicative value (HKD, optional)',dPhotos:'Photos (several allowed)',submitDon:'Submit donation',
+ aU:'About UWC',aUp:'UWC is a global education movement that, through cross-cultural learning and living, nurtures young people with empathy, responsibility and a global outlook, working towards a more peaceful, inclusive and sustainable world.',aN:'About NOAH',aNp:'Founded in 2005, NOAH connects leading wealth management institutions worldwide and serves caring Chinese families around the globe, guiding wealth towards good through a long-term view and supporting the lasting development of education, talent and society.',
+ admH:'Back office',admP:'Visible to the owner and editors only. Lists entries colleagues made on this page; guest entries through the WeCom forms are in the forms’ own summary sheets.',copy:'Copy as table',loading:'Loading…',privacy:'Information submitted is used only for this charity evening’s lot collection and bidding contact.',
+ lot:'Lot',view:'View details',reg:'Register interest',bid:'Starting bid',tba:'To be announced',artist:'Artist',period:'Period',medium:'Medium',notes:'Notes',close:'Close',prev:'Previous lot',next:'Next lot',
+ needReg:'Please enter the client’s name and contact',needLot:'Please choose at least one lot',sending:'Submitting…',okReg:'Submitted — the back office has this entry.',okDon:'Submitted — the back office has this donation.',fail:'Could not submit, please try again',needDon:'Please enter contact, lot title and description',uploading:'Uploading photo',
+ tRegs:'Registrations',tDons:'Donations',empty:'No entries yet.',hTime:'Time',hClient:'Client',hContact:'Contact',hLots:'Lots',hNote:'Notes',hBy:'Entered by',hStatus:'Status',hDonor:'Donor',hItem:'Lot',hDesc:'Description',hPhotos:'Photos',anon:'anonymous',colleague:'Colleague',saved:'Status saved',copied:'Copied — paste straight into Excel',noCopy:'The browser did not allow copying',readFail:'Could not load'}
+};
+const STATUS={zh:['待跟进','已联系','已确认','不适用'],en:['To follow up','Contacted','Confirmed','Not suitable']};
+
+const LOTS=[
+ {img:'img/item04.jpg',jp:'しきしがく ふでとふでづつ',
+  zh:{t:'色纸额「笔与笔筒」',by:'北大路鲁山人',spec:['北大路鲁山人 亲笔','昭和时代','纸本墨画淡彩、装框'],d:'北大路鲁山人（1883–1959）是一位在书法、篆刻、陶艺、绘画、漆艺、料理等多个领域皆展现出卓越才能的日本艺术巨匠，被誉为“鬼才”，在日本艺术史上留下了深刻印记。他与海外艺术家往来密切，尤其与毕加索关系友好，毕加索亦高度评价鲁山人的《红志野盘》。本作以淡彩轻快地描绘插于笔筒中的数支毛笔，可见鲁山人洒脱的笔意与对文房之物的喜爱。'},
+  en:{t:'Shikishi “Brushes and Brush Pot”',by:'Kitaōji Rosanjin',spec:['Kitaōji Rosanjin','Shōwa period','Ink and light colour on paper, framed'],d:'Kitaōji Rosanjin (1883–1959) was a prodigy who excelled in calligraphy, seal carving, ceramics, painting, lacquer and cuisine, leaving his name in Japanese art history. He had close ties with artists abroad, including Pablo Picasso, who greatly admired his Red Shino dish. This shikishi lightly depicts several brushes standing in a brush pot in ink and pale colour, showing the witty, relaxed brushwork of an artist who loved the scholar’s desk.'}},
+ {img:'img/item09.jpg',jp:'さんすい まきえ こうろ',
+  zh:{t:'山水蒔绘香炉',by:'清濑一光',spec:['清濑一光 作','当代','漆艺（加贺蒔绘）、纯银'],d:'清濑一光（1942－）为活跃于金泽的蒔绘艺人，以加贺蒔绘的传统技法为基础，创作茶道具与香道具等工艺作品。加贺蒔绘在江户时代于加贺藩的扶持下发展成熟，以运用金粉与彩漆进行精细华丽的装饰而著称。本作为一件山水题材的蒔绘香炉，器身在温润的漆地之上以金蒔绘描绘山峦、树木与水岸景致，呈现出宁静雅致的山水意境。炉盖部分装饰中亦嵌用纯银，与蒔绘装饰相互映衬，更添高雅气息。整器造型端庄，装饰细腻，体现出传统漆艺的优雅格调。'},
+  en:{t:'Incense Burner with Landscape in Maki-e',by:'Kiyose Ikkō',spec:['Kiyose Ikkō','Contemporary','Lacquerware (Kaga maki-e) with pure silver'],d:'Kiyose Ikkō (b. 1942) is a maki-e artist active in Kanazawa, known for richly decorated tea and incense utensils grounded in the techniques of Kaga maki-e, the lacquer art that flourished under the Kaga domain in the Edo period. On this incense burner, mountains, trees and waterside scenery are drawn in gold maki-e on a subdued lacquer ground, and the cover partly uses pure silver, adding a note of elegance. Its gentle form and delicate maki-e evoke the quiet mood of a landscape.'}},
+ {img:'img/item17.jpg',jp:'びぜん ひだすき はないれ',
+  zh:{t:'备前绯襷花入',by:'金重陶阳（人间国宝）',spec:['金重陶阳 作（人间国宝）','昭和时代','备前烧'],d:'金重陶阳（1896–1967）出生于冈山县备前市伊部，深入研究桃山时代古备前的造型与烧成技法，致力于复兴当时已趋衰落的备前烧。1956年成为备前烧领域首位被认定的重要无形文化财保持者（人间国宝），被誉为“备前烧中兴之祖”。绯襷是将稻草缠绕于器物上烧成，使稻草接触之处呈现绯红色线条的备前烧独特景致。本作肩部附一对耳，颈肩环绕轮旋纹，造型雄浑，充分展现烧缔陶特有的深厚土味与火痕之美。'},
+  en:{t:'Bizen Flower Vase with Hidasuki (Fire-cord) Markings',by:'Kaneshige Tōyō, Living National Treasure',spec:['Kaneshige Tōyō (Living National Treasure)','Shōwa period','Bizen ware'],d:'Kaneshige Tōyō (1896–1967), born in Inbe, Bizen, studied the forms and firing methods of Momoyama-period Ko-Bizen and led the revival of Bizen ware. In 1956 he became the first Bizen potter designated a Living National Treasure, and he is honoured as the restorer of Bizen pottery. Hidasuki are scarlet lines that appear where rice straw wrapped around the piece touches the clay during firing. This vase, with a pair of lug handles and strong throwing rings at the neck and shoulder, shows the deep earthiness and fire effects unique to unglazed Bizen ware.'}},
+ {img:'img/item18.jpg',jp:'しがらき はいかつぎ はくゆう かき',
+  zh:{t:'信乐灰被白釉花器',by:'北大路鲁山人',spec:['北大路鲁山人 作','昭和26年（1951）前后','陶器'],d:'北大路鲁山人（1883–1959）是日本近代著名艺术家之一，在书法、绘画、篆刻与陶艺等领域均展现卓越才华，亦是著名的美食家。其陶艺以织部、信乐、伊贺、志野等传统风格为基础，并以自身审美重新诠释。本作为信乐烧花器，在保留信乐陶土朴拙质感的同时，器表覆以如自然落灰般的灰被效果，再施以白釉，兼具朴素、力量与自然釉偶然之美，可视为其1950年代信乐作品的重要代表之一。'},
+  en:{t:'Shigaraki Vase with Ash Deposit and White Glaze',by:'Kitaōji Rosanjin',spec:['Kitaōji Rosanjin','c. 1951','Stoneware'],d:'Kitaōji Rosanjin (1883–1959), one of Japan’s foremost artists and a celebrated gourmet, excelled in calligraphy, painting, seal carving and ceramics. His pottery reinterpreted traditional styles such as Oribe, Shigaraki, Iga and Shino through his own sensibility. This vase draws on the earthy clay of Shigaraki, with white glaze over an ash-like surface, uniting rustic strength with the chance beauty of natural glaze. It is a representative example of the Shigaraki works he made in the 1950s.'}},
+ {img:'img/item19.jpg',jp:'うすずみ らんもん かびん',
+  zh:{t:'薄墨兰纹花瓶',by:'十三代今泉今右卫门（人间国宝）',spec:['十三代今泉今右卫门 作（人间国宝）','当代','色绘磁器'],d:'第十三代今泉今右卫门（1926–2001）在继承色锅岛传统的同时，不断追求现代美感，确立了“吹墨”“薄墨吹墨”等新技法。平成元年（1989年）被认定为“色绘磁器”重要无形文化财保持者（人间国宝），为传统艺术注入了新的生命。本作于薄墨吹染的地子上，以色绘舒展地描绘兰叶与朱色兰花，充分展现了色锅岛的典雅气质与作家独特的现代审美。'},
+  en:{t:'Vase with Orchid Design on Usuzumi Ground',by:'Imaizumi Imaemon XIII, Living National Treasure',spec:['Imaizumi Imaemon XIII (Living National Treasure)','Contemporary','Overglaze enamelled porcelain'],d:'Imaizumi Imaemon XIII (1926–2001) carried on the tradition of Iro-Nabeshima porcelain while pursuing a modern beauty, developing new techniques such as fukizumi and usuzumi-fukizumi (sprayed ink grounds). In 1989 he was designated a Living National Treasure for overglaze enamelled porcelain. On this vase, orchid leaves and vermilion blossoms are painted freely in enamels over a sprayed pale-ink ground, combining the dignity of Iro-Nabeshima with the artist’s modern sensibility.'}},
+ {img:'img/item20.jpg',jp:'せいはくじ ようこく ばらもん かびん',
+  zh:{t:'青白瓷阳刻蔷薇纹花瓶',by:'井上萬二（人间国宝）',spec:['井上萬二 作（人间国宝）','当代','青白瓷'],d:'井上萬二（1929–）出生于佐贺县有田町，以有田传统为基础，追求端正典雅的白瓷造型，1995年被认定为“白瓷”重要无形文化财保持者（人间国宝）。本作于圆润饱满的白瓷器身上，以阳刻（浮雕）表现蔷薇花叶，并施以泛淡青色的青白瓷釉。釉层积聚处使纹样呈现淡青色，与白色相映，清雅而高贵。'},
+  en:{t:'Vase with Relief Rose Design in Qingbai Porcelain',by:'Inoue Manji, Living National Treasure',spec:['Inoue Manji (Living National Treasure)','Contemporary','Bluish-white porcelain'],d:'Inoue Manji (b. 1929), born in Arita, Saga, has pursued refined, dignified forms in white porcelain rooted in the Arita tradition, and was designated a Living National Treasure for white porcelain in 1995. On this vase, roses and leaves are carved in relief on a full, rounded body and covered with a faintly bluish qingbai glaze. Where the glaze pools, the design rises in pale blue against the white, giving the piece a pure and elegant air.'}}
+];
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let lang='zh';try{lang=localStorage.getItem('aa-lang')||((navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en')}catch(e){}
+if(!T[lang])lang='zh';
+const t=k=>T[lang][k]??k;
+const L=l=>l[lang];
+let cur=-1,adminOn=false;
+
+function renderLots(){
+ $('lots').innerHTML=LOTS.map((l,i)=>{const x=L(l);return `<article class="lot" id="lot-${i+1}">
+  <button class="ph" data-open="${i}" aria-label="${esc(t('view'))}: ${esc(x.t)}"><img src="${l.img}" alt="" loading="lazy"></button>
+  <div><div class="no">${i+1}</div><h3>${esc(x.t)}</h3><div class="by">${esc(x.by)}</div>
+  <dl class="meta"><dt>${t('period')}</dt><dd>${esc(x.spec[1])}</dd><dt>${t('medium')}</dt><dd>${esc(x.spec[2])}</dd><dt>${t('bid')}</dt><dd>${t('tba')}</dd></dl>
+  <div class="links"><button class="tlink" data-open="${i}">${t('view')} →</button><a class="tlink" href="#register" data-pick="${i}">${t('reg')}</a></div></div></article>`}).join('');
+ $('r-lots').innerHTML=LOTS.map((l,i)=>`<label><input type="checkbox" value="${i}"> ${i+1}　${esc(L(l).t)}</label>`).join('');
+}
+function applyLang(){
+ document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+ document.title=lang==='zh'?'NOAH | UWC 【All Aboard】慈善拍卖 线上预展与捐献拍品登记':'NOAH | UWC [All Aboard] Charity Auction · Online Preview & Lot Donation';
+ for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);
+ for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.lang===lang);
+ const checked=[...document.querySelectorAll('#r-lots input:checked')].map(c=>c.value);
+ renderLots();for(const v of checked){const c=document.querySelector(`#r-lots input[value="${v}"]`);if(c)c.checked=true}
+ for(const [k,id,lab] of [['reg','link-reg','openReg'],['donate','link-donate','openDon']]){const a=$(id);
+  if(/^https:\/\//.test(LINKS[k])){a.href=LINKS[k];a.textContent=t(lab)}else{a.setAttribute('aria-disabled','true');a.removeAttribute('href');a.textContent=t('soon')}}
+ if(cur>=0)showLot(cur);
+ count();if(adminOn)render();
+}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b)return;lang=b.dataset.lang;try{localStorage.setItem('aa-lang',lang)}catch(e){}applyLang()});
+
+const dlg=$('dlg');
+function showLot(i){cur=i;const l=LOTS[i],x=L(l);
+ $('view').innerHTML=`<div class="ph"><img src="${l.img}" alt="${esc(x.t)}"></div><div class="tx">
+ <div class="vbar"><span class="lbl">${t('lot')} ${i+1} / ${LOTS.length}</span><div class="ctl"><button class="ico" id="v-prev" aria-label="${t('prev')}">←</button><button class="ico" id="v-next" aria-label="${t('next')}">→</button><button class="ico" id="v-close" aria-label="${t('close')}">×</button></div></div>
+ <div class="no" style="font-size:clamp(64px,6vw,96px)">${i+1}</div><h3>${esc(x.t)}</h3><div class="jp">${esc(l.jp)}</div><div class="by">${esc(x.by)}</div>
+ <dl class="meta"><dt>${t('artist')}</dt><dd>${esc(x.spec[0])}</dd><dt>${t('period')}</dt><dd>${esc(x.spec[1])}</dd><dt>${t('medium')}</dt><dd>${esc(x.spec[2])}</dd><dt>${t('bid')}</dt><dd>${t('tba')}</dd></dl>
+ <div class="lbl" style="margin-bottom:10px">${t('notes')}</div><p>${esc(x.d)}</p><div class="donor">Donated by NOAH</div>
+ <a class="btn" href="#register" id="v-reg">${t('reg')}</a></div>`;
+ $('v-prev').onclick=()=>showLot((cur+LOTS.length-1)%LOTS.length);$('v-next').onclick=()=>showLot((cur+1)%LOTS.length);
+ $('v-close').onclick=()=>dlg.close();$('v-reg').onclick=()=>{pick(cur);dlg.close()};
+ if(!dlg.open)dlg.showModal();$('view').querySelector('.tx').scrollTop=0;
+}
+dlg.addEventListener('close',()=>{cur=-1});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('v-prev')?.click();if(e.key==='ArrowRight')$('v-next')?.click()});
+const pick=i=>{const c=document.querySelector(`#r-lots input[value="${i}"]`);if(c)c.checked=true};
+$('lots').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){showLot(+o.dataset.open);return}const p=e.target.closest('[data-pick]');if(p)pick(+p.dataset.pick)});
+
+/* 同事代登记 + 后台：仅对已登录的诺亚同事生效 */
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+let db=null,user=null,assets=null,me='',tab='regs',rows={regs:[],donations:[]},stat={};
+const setMsg=(el,s,ok)=>{el.textContent=s;el.className='msg '+(ok?'ok':'err')};
+/* 每位同事只写自己名下的一条文档（regs/<同事id>，items 数组）；所有者读取全部。跟进状态存放在 status/<条目id>，仅所有者可读写。 */
+const dataOf=x=>x?(typeof x.data==='function'?x.data():(x.data&&typeof x.data==='object'?x.data:x)):null;
+const append=async(col,entry)=>{const ref=db.collection(col).doc(me);let items=[];try{const d=dataOf(await ref.get());items=(d&&d.items)||[]}catch(e){}await ref.set({items:[...items,entry]})};
+
+(async()=>{
+ try{db=await claude.use('db');user=await claude.use('user');assets=await claude.use('assets')}catch(e){}
+ if(!db||!user)return;
+ if(await user.can('data.write')!==false){$('int-reg').style.display='block';$('int-donate').style.display='block'}
+ if(!assets)$('d-photo-wrap').style.display='none';
+ try{me=await user.id()}catch(e){}
+ if(await user.canEdit()){adminOn=true;$('admin').style.display='block';$('nav-admin').style.display='flex';watch()}
+})();
+
+$('f-reg').addEventListener('submit',async e=>{e.preventDefault();const m=$('r-msg');
+ const name=$('r-name').value.trim(),contact=$('r-contact').value.trim();
+ const picks=[...document.querySelectorAll('#r-lots input:checked')].map(c=>`${+c.value+1} ${LOTS[+c.value].zh.t}`);
+ if(!name||!contact){setMsg(m,t('needReg'));return}
+ if(!picks.length){setMsg(m,t('needLot'));return}
+ const btn=e.submitter;btn.disabled=true;setMsg(m,t('sending'),true);
+ try{if(!me)throw new Error('no id');await append('regs',{id:rid(),name,contact,lots:picks,note:$('r-note').value.trim(),t:Date.now()});
+  e.target.reset();setMsg(m,t('okReg'),true)}catch(err){setMsg(m,t('fail')+'（'+(err&&err.message||'')+'）')}
+ btn.disabled=false});
+
+let files=[];
+$('d-photos').addEventListener('change',e=>{files=[...e.target.files].slice(0,8);
+ $('d-thumbs').innerHTML='';for(const f of files){const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt=f.name;$('d-thumbs').append(im)}});
+$('f-don').addEventListener('submit',async e=>{e.preventDefault();const m=$('d-msg');
+ const contact=$('d-contact').value.trim(),title=$('d-title').value.trim(),desc=$('d-desc').value.trim();
+ if(!contact||!title||!desc){setMsg(m,t('needDon'));return}
+ const btn=e.submitter;btn.disabled=true;
+ try{if(!me)throw new Error('no id');const photos=[];let k=0;
+  for(const f of files){setMsg(m,`${t('uploading')} ${++k}/${files.length}…`,true);const a=await assets.upload(f);photos.push(a.id)}
+  setMsg(m,t('sending'),true);
+  await append('donations',{id:rid(),name:$('d-name').value.trim(),anon:$('d-anon').checked,contact,title,type:$('d-type').value,desc,value:$('d-value').value.trim(),photos,t:Date.now()});
+  e.target.reset();files=[];$('d-thumbs').innerHTML='';setMsg(m,t('okDon'),true)
+ }catch(err){setMsg(m,t('fail')+'（'+(err&&err.message||'')+'）')}
+ btn.disabled=false});
+
+const docsOf=s=>(s&&s.docs?s.docs:Array.isArray(s)?s:[]).map(d=>({id:d.id,...(dataOf(d)||{})}));
+const flat=s=>docsOf(s).flatMap(d=>(d.items||[]).map(it=>({...it,by:d.id})));
+function watch(){
+ for(const c of ['regs','donations']){
+  const timer=setTimeout(()=>{if(!rows[c].length&&c===tab)render()},10000);
+  try{db.collection(c).onSnapshot(s=>{clearTimeout(timer);rows[c]=flat(s).sort((a,b)=>(b.t||0)-(a.t||0));count();if(c===tab)render()},err=>{clearTimeout(timer);setMsg($('a-msg'),t('readFail'))})}catch(e){setMsg($('a-msg'),t('readFail'))}
+ }
+ try{db.collection('status').onSnapshot(s=>{stat={};for(const d of docsOf(s))stat[d.id]=d.s;render()},()=>{})}catch(e){}
+}
+function count(){$('t-regs').textContent=`${t('tRegs')}（${rows.regs.length}）`;$('t-donations').textContent=`${t('tDons')}（${rows.donations.length}）`}
+const when=v=>v?new Date(v).toLocaleString(lang==='zh'?'zh-CN':'en-GB',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+const stOf=r=>stat[r.id]||STATUS.zh[0];
+const stLabel=s=>STATUS[lang][Math.max(0,STATUS.zh.indexOf(s))];
+async function render(){
+ if(!adminOn)return;const list=rows[tab];
+ if(!list.length){$('admin-body').innerHTML=`<div class="empty">${t('empty')}</div>`;return}
+ let names={};try{names=await user.profiles([...new Set(list.map(r=>r.by).filter(Boolean))])}catch(e){}
+ const who=id=>esc(names[id]?.name||t('colleague'));
+ const sel=r=>`<select data-id="${esc(r.id)}" aria-label="${t('hStatus')}">${STATUS.zh.map((s,i)=>`<option value="${s}"${s===stOf(r)?' selected':''}>${STATUS[lang][i]}</option>`).join('')}</select>`;
+ const H=a=>`<thead><tr>${a.map(k=>`<th>${t(k)}</th>`).join('')}</tr></thead>`;
+ $('admin-body').innerHTML=tab==='regs'
+ ?`<div class="scroll"><table class="stack">${H(['hTime','hClient','hContact','hLots','hNote','hBy','hStatus'])}<tbody>${list.map(r=>`<tr><td>${when(r.t)}</td><td>${esc(r.name)}</td><td>${esc(r.contact)}</td><td>${esc((r.lots||[]).join('、'))}</td><td>${esc(r.note)}</td><td>${who(r.by)}</td><td>${sel(r)}</td></tr>`).join('')}</tbody></table></div>`
+ :`<div class="scroll"><table class="stack">${H(['hTime','hDonor','hContact','hItem','hDesc','hPhotos','hBy','hStatus'])}<tbody>${list.map(r=>`<tr><td>${when(r.t)}</td><td>${esc(r.name||'—')}${r.anon?`<br><small>（${t('anon')}）</small>`:''}</td><td>${esc(r.contact)}</td><td>${esc(r.title)}<br><small>${esc(r.type)}${r.value?' · HKD '+esc(r.value):''}</small></td><td>${esc(r.desc)}</td><td>${(r.photos||[]).map(p=>`<a href="/_blob/${encodeURIComponent(p)}" target="_blank" rel="noopener"><img src="/_blob/${encodeURIComponent(p)}" alt=""></a>`).join('')}</td><td>${who(r.by)}</td><td>${sel(r)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+$('admin-body').addEventListener('change',async e=>{const s=e.target.closest('select[data-id]');if(!s)return;
+ try{await db.collection('status').doc(s.dataset.id).set({s:s.value});setMsg($('a-msg'),t('saved'),true)}catch(err){setMsg($('a-msg'),t('fail'))}});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;tab=b.dataset.tab;
+ for(const x of document.querySelectorAll('.tabs button'))x.setAttribute('aria-selected',x===b);render()});
+$('copy').addEventListener('click',async()=>{const list=rows[tab];const clean=v=>String(v??'').replace(/[\t\n\r]+/g,' ');
+ const head=tab==='regs'?['hTime','hClient','hContact','hLots','hNote','hStatus']:['hTime','hDonor','anon','hContact','hItem','dType','dValue','hDesc','hPhotos','hStatus'];
+ const body=list.map(r=>(tab==='regs'?[when(r.t),r.name,r.contact,(r.lots||[]).join('、'),r.note,stLabel(stOf(r))]:[when(r.t),r.name,r.anon?'✓':'',r.contact,r.title,r.type,r.value,r.desc,(r.photos||[]).length,stLabel(stOf(r))]).map(clean).join('\t'));
+ try{await navigator.clipboard.writeText([head.map(t).join('\t'),...body].join('\n'));setMsg($('a-msg'),`${t('copied')}（${list.length}）`,true)}catch(e){setMsg($('a-msg'),t('noCopy'))}});
+
+applyLang();
+}
+</script>
+</body>
+</html>
