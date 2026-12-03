@@ -14,7 +14,7 @@
    COLOUR and TYPE: a deep ground (midnight navy, or ink green via data-palette) with warm ivory type and champagne-gold hairlines; lot photos sit as lit grey vitrines; Cormorant Garamond + Noto Serif SC display, Noto Sans SC light body
    LAYOUT: split hero, sale info bar, alternating lot spreads, full-screen lot viewer, register and donate, owner-only back office */
 :root{color-scheme:dark;--bg:#0c1a31;--deep:#081326;--card:#11223e;--ink:#efe8da;--soft:#a9b4c6;--line:#efe8da24;--gold:#c9a66b;--photo:#e6e4e5}
-:root[data-palette=green]{--bg:#0e2620;--deep:#0a1c17;--card:#14322a;--soft:#a7bbb2;--line:#efe8da22}
+:root[data-palette=green]{--bg:#091a15;--deep:#06110d;--card:#0d221b;--soft:#9fb1a8;--line:#e9dfc91f;--gold:#c8a46a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -39,7 +39,7 @@ nav a:hover,nav a:focus-visible{color:var(--ink);outline:none}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .lang button:focus-visible{outline:2px solid var(--gold)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:calc(100svh - 64px)}
-.hero .copy{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(32px,5vw,72px) max(4vw,18px) clamp(28px,4vw,56px)}
+.hero .copy{background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--gold) 9%,transparent),transparent 60%);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(32px,5vw,72px) max(4vw,18px) clamp(28px,4vw,56px)}
 .hero h1{color:var(--gold);font:italic 400 clamp(64px,10vw,152px)/.88 "Cormorant Garamond",serif;letter-spacing:-.01em;margin:22px 0 14px}
 .hero .zh{font:400 clamp(22px,2.4vw,34px)/1.3 "Noto Serif SC",serif;letter-spacing:.14em}
 .hero .tag{font:italic 400 clamp(19px,1.7vw,23px)/1.45 "Cormorant Garamond",serif;color:var(--soft);margin:18px 0 0;max-width:30em}
@@ -57,6 +57,7 @@ nav a:hover,nav a:focus-visible{color:var(--ink);outline:none}
 .hero .pic img{width:82%;max-height:78%;object-fit:contain}
 .hero .pic figcaption{position:absolute;left:24px;bottom:20px;right:24px;display:flex;justify-content:space-between;font-size:13px;color:#55544f;gap:12px}
 .bar{border-block:1px solid var(--line);overflow:hidden}
+.bar span{flex:none}
 .bar .wrap{display:flex;gap:28px;justify-content:space-between;flex-wrap:wrap;padding-block:16px;font:italic 400 19px/1.4 "Cormorant Garamond","Noto Serif SC",serif;color:var(--soft)}
 :lang(zh-CN) .bar .wrap{font:400 15px/1.4 "Noto Serif SC",serif;letter-spacing:.12em}
 .sec{padding-block:clamp(64px,9vw,132px)}
@@ -129,9 +130,29 @@ input[type=file]{font-size:14px;color:var(--soft);min-height:44px}
 .cats div{padding:18px 18px 0 0}.cats div+div{padding-left:18px;border-left:1px solid var(--line)}
 .cats b{display:block;font:400 21px/1.3 "Noto Serif SC","Cormorant Garamond",serif;margin-bottom:6px}
 .cats span{font-size:14px;color:var(--soft)}
-.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,96px)}
-.about h3{font:400 26px/1.2 "Noto Serif SC","Cormorant Garamond",serif;margin:10px 0 12px}
-.about p{margin:0;color:var(--soft);max-width:34em}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,104px);align-items:start}
+.ev h2{font:400 clamp(40px,5.6vw,80px)/1.02 "Cormorant Garamond",serif;margin:14px 0 22px}
+:lang(zh-CN) .ev h2{font-family:"Noto Serif SC",serif;font-size:clamp(34px,4.4vw,60px);line-height:1.2;letter-spacing:.08em}
+.ev .vision{font:italic 400 clamp(21px,2vw,26px)/1.45 "Cormorant Garamond","Noto Serif SC",serif;color:var(--gold);margin:0;max-width:22em}
+:lang(zh-CN) .ev .vision{font-style:normal;font-family:"Noto Serif SC",serif;letter-spacing:.06em}
+.ev .body p{margin:0 0 18px;color:var(--soft);max-width:38em}
+.ev .body p:first-child{color:var(--ink);font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(48px,6vw,80px);border-block:1px solid var(--line)}
+.nums div{padding:26px 24px 24px 0}.nums div+div{padding-left:24px;border-left:1px solid var(--line)}
+.nums b{display:block;font:400 clamp(48px,5.4vw,76px)/1 "Cormorant Garamond",serif;color:var(--gold);font-variant-numeric:lining-nums;margin-bottom:8px}
+.nums span{color:var(--soft);font-size:14px}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px;margin-top:40px;align-items:start}
+.prog ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.prog li{border:1px solid var(--line);padding:10px 16px;font-size:14px}
+.prog li i{font:italic 400 15px/1 "Cormorant Garamond",serif;color:var(--soft);margin-left:8px}
+.with{margin-top:28px;font-size:14px;color:var(--soft)}.with b{color:var(--ink);font-weight:400}
+.aboutband{background:var(--deep);border-top:1px solid var(--line)}
+.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,7vw,112px)}
+.about img{display:block;height:38px;width:auto;margin:18px 0 26px}
+.about h3{font:400 30px/1.2 "Noto Serif SC","Cormorant Garamond",serif;margin:0 0 14px}
+.about p{margin:0 0 14px;color:var(--soft);max-width:34em}
+.about .sig{font:italic 400 22px/1.4 "Cormorant Garamond","Noto Serif SC",serif;color:var(--gold);margin-top:22px}
+:lang(zh-CN) .about .sig{font-style:normal;font-family:"Noto Serif SC",serif;font-size:19px;letter-spacing:.08em}
 #admin{display:none}
 .tabs{display:flex;margin-bottom:20px;border-bottom:1px solid var(--line)}
 .tabs button{font:400 15px/1 "Noto Sans SC",sans-serif;min-height:48px;padding:0 18px;border:0;border-bottom:2px solid transparent;background:none;color:var(--soft);cursor:pointer}
@@ -147,9 +168,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 64px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
 footer .q{font:italic 400 clamp(28px,3.4vw,46px)/1.1 "Cormorant Garamond",serif}
 footer small{color:var(--soft);font-size:13px;display:block;justify-self:end;text-align:right}
-@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0}.hero .pic{order:-1;aspect-ratio:1/1}.lot{grid-template-columns:1fr}.lot:nth-child(even) .ph{order:0}.view{grid-template-columns:1fr;height:auto;min-height:100%}.view .ph{min-height:56vh}dialog{overflow:auto}.split,.about,.shead,footer .wrap{grid-template-columns:1fr}.shead p,footer small{justify-self:start;text-align:left}}
-@media(max-width:640px){.bar .wrap{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}header .wrap{grid-template-columns:auto 1fr}.title{display:none}nav a{padding:0 8px;font-size:12px}.mark{gap:8px}.mark img{height:16px}.facts,.cats{grid-template-columns:1fr}.facts div+div,.cats div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0}.hero .pic{order:-1;aspect-ratio:1/1}.lot{grid-template-columns:1fr}.lot:nth-child(even) .ph{order:0}.view{grid-template-columns:1fr;height:auto;min-height:100%}.view .ph{min-height:56vh}dialog{overflow:auto}.split,.about,.shead,.ev,.prog,footer .wrap{grid-template-columns:1fr}.shead p,footer small{justify-self:start;text-align:left}}
+@media(max-width:640px){.bar .wrap{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}header .wrap{grid-template-columns:auto 1fr}.title{display:none}nav a{padding:0 8px;font-size:12px}.mark{gap:8px}.mark img{height:16px}.facts,.cats,.nums{grid-template-columns:1fr}.facts div+div,.cats div+div,.nums div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+h2{white-space:pre-line}
+.steps b,.nums b,.facts b,.no{font-variant-numeric:lining-nums}
 @media(prefers-reduced-motion:reduce){.lot .ph img{transition:none}.lot .ph:hover img{transform:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -159,7 +182,7 @@ footer small{color:var(--soft);font-size:13px;display:block;justify-self:end;tex
   <div class="mark"><img src="logo/uwc-white.svg" alt="UWC" width="181" height="41"><span>×</span><img src="logo/noah-white.png" alt="NOAH" width="618" height="177"></div>
   <div class="title">All Aboard</div>
   <div class="right">
-    <nav aria-label="Sections"><a href="#sale" data-t="navLots">拍品</a><a href="#register" data-t="navReg">预登记</a><a href="#donate" data-t="navDon">捐赠拍品</a><a href="#admin" id="nav-admin" data-t="navAdmin">后台</a></nav>
+    <nav aria-label="Sections"><a href="#evening" data-t="navEv">活动缘起</a><a href="#sale" data-t="navLots">拍品</a><a href="#register" data-t="navReg">预登记</a><a href="#donate" data-t="navDon">捐赠拍品</a><a href="#admin" id="nav-admin" data-t="navAdmin">后台</a></nav>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="zh">中</button><button type="button" data-lang="en">EN</button></div>
   </div>
 </div></header>
@@ -187,7 +210,18 @@ footer small{color:var(--soft);font-size:13px;display:block;justify-self:end;tex
 
 <div class="bar"><div class="wrap"><span data-t="bar1">慈善晚宴拍卖</span><span data-t="bar2">日本艺术珍藏</span><span data-t="bar3">香港 · 2027年1月19日</span><span data-t="bar4">善款支持世界联合学院</span></div></div>
 
-<section class="sec" id="sale"><div class="wrap">
+<section class="sec" id="evening"><div class="wrap">
+  <div class="ev">
+    <div><div class="lbl" data-t="evK">活动缘起与愿景</div><h2 data-t="evH">四海同舟，托举未来</h2><p class="vision" data-t="evV">让每一个梦想，都有一张通往未来的船票。</p></div>
+    <div class="body"><p data-t="evP1"></p><p data-t="evP2"></p><p data-t="evP3"></p></div>
+  </div>
+  <div class="nums"><div><b>18</b><span data-t="n1"></span></div><div><b>150+</b><span data-t="n2"></span></div><div><b>3</b><span data-t="n3"></span></div></div>
+  <div class="prog"><div class="lbl" data-t="pgK">晚宴流程</div><ol><li><span data-t="p1"></span><i>Reception</i></li><li><span data-t="p2"></span><i>Gala Dinner</i></li><li><span data-t="p3"></span><i>Student &amp; Alumni Stories</i></li><li><span data-t="p4"></span><i>Charity Auction</i></li><li><span data-t="p5"></span><i>Scholarship Initiatives</i></li><li><span data-t="p6"></span><i>Collective Impact Giving</i></li></ol></div>
+  <p class="with"><span data-t="withK">联合呈现</span>　<b data-t="withV">UWC International · 常熟世界联合学院 · 香港李宝椿联合世界书院</b></p>
+</div></section>
+
+<section class="sec" id="sale" style="padding-top:0"><div class="wrap">
+  <hr class="hair" style="margin-bottom:clamp(64px,9vw,132px)">
   <div class="shead"><h2 data-t="saleH">日本艺术珍藏</h2><p data-t="saleP">六件来自诺亚的捐赠拍品，涵盖书画、漆艺与陶瓷，其中三件出自日本人间国宝之手。</p></div>
   <div id="lots"></div>
 </div></section>
@@ -250,11 +284,6 @@ footer small{color:var(--soft);font-size:13px;display:block;justify-self:end;tex
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap about">
-  <div><div class="lbl">About UWC</div><h3 data-t="aU">关于 UWC</h3><p data-t="aUp"></p></div>
-  <div><div class="lbl">About NOAH</div><h3 data-t="aN">关于诺亚</h3><p data-t="aNp"></p></div>
-</div></section>
-
 <section class="sec" id="admin" style="padding-top:0"><div class="wrap">
   <hr class="hair" style="margin-bottom:48px">
   <div class="shead" style="margin-bottom:28px"><h2 data-t="admH">后台</h2><p data-t="admP"></p></div>
@@ -267,7 +296,12 @@ footer small{color:var(--soft);font-size:13px;display:block;justify-self:end;tex
 </div></section>
 </main>
 
-<footer><div class="wrap"><div><div class="mark" style="margin-bottom:28px"><img src="logo/uwc-white.svg" alt="UWC" width="181" height="41" style="height:30px"><span>×</span><img src="logo/noah-white.png" alt="NOAH" width="618" height="177" style="height:28px"></div><div class="q">Every Flag. Every Language.<br>One Vessel.</div></div><small>UWC International · UWC Changshu China · Li Po Chun UWC of Hong Kong · NOAH<br><span data-t="privacy"></span></small></div></footer>
+<section class="sec aboutband" id="about"><div class="wrap about">
+  <div><div class="lbl">About UWC</div><img src="logo/uwc-white.svg" alt="UWC" width="181" height="41"><h3 data-t="aU">关于 UWC</h3><p data-t="aUp"></p><p data-t="aUp2"></p></div>
+  <div><div class="lbl">About NOAH</div><img src="logo/noah-white.png" alt="NOAH" width="618" height="177" style="height:34px"><h3 data-t="aN">关于诺亚</h3><p data-t="aNp"></p><p class="sig" data-t="aNs">诺亚与您，意义不仅止于财富。</p></div>
+</div></section>
+
+<footer><div class="wrap"><div><div class="q">Every Flag. Every Language.<br>One Vessel.</div></div><small>UWC International · UWC Changshu China · Li Po Chun UWC of Hong Kong · NOAH<br><span data-t="privacy"></span></small></div></footer>
 
 <dialog id="dlg" aria-label="Lot"><div class="view" id="view"></div></dialog>
 
@@ -277,18 +311,18 @@ footer small{color:var(--soft);font-size:13px;display:block;justify-self:end;tex
 const LINKS={reg:'https://doc.weixin.qq.com/forms/ADoA4gexAE8AdsAGQYiAAcCNZyFJHz4Wf',donate:'https://doc.weixin.qq.com/forms/ADoA4gexAE8AdsAGQYiAAcCNQDG0Lb0Yf'};
 
 const T={
-zh:{navLots:'拍品',navReg:'预登记',navDon:'捐赠拍品',navAdmin:'后台',kicker:'UWC × NOAH 慈善晚宴拍卖',fDate:'日期',vDate:'2027年1月19日',fVenue:'地点',vVenue:'香港嘉里酒店',fLots:'拍品',vLots:'六件珍藏',ctaView:'浏览拍品',ctaDon:'捐赠拍品',capHero:'拍品 6　井上萬二　青白瓷阳刻蔷薇纹花瓶',
+zh:{navEv:'活动缘起',evK:'活动缘起与愿景',evH:'四海同舟，\n托举未来',evV:'让每一个梦想，都有一张通往未来的船票。',evP1:'2027 年 1 月 19 日，诺亚控股与世界联合学院（UWC）将在香港嘉里酒店举办慈善晚宴「四海同舟 · 托举未来」。本次晚宴支持 UWC 的全球青年教育：来自不同国家、文化与背景的年轻人，在同一间教室里学习与生活，学会彼此理解。',evP2:'诺亚的名字来自方舟——在豪雨降临之前，先把船造好。这一晚，我们希望把这艘船的意义交给下一代：不同的旗帜，可以在同一艘船上并肩。',evP3:'晚宴设有学生及校友分享、慈善拍卖、奖学金发展计划与慈善影响力倡议。每一次举牌、每一件捐出的拍品，都是为一位年轻人托起一张通往未来的船票。',n1:'所 UWC 学校与学院，遍布四大洲',n2:'个国家，是 UWC 学生的来处',n3:'方 UWC 伙伴联合呈现本场晚宴',pgK:'晚宴流程',p1:'欢迎酒会',p2:'晚宴交流',p3:'学生及校友分享',p4:'慈善拍卖',p5:'奖学金发展计划',p6:'慈善影响力倡议',withK:'联合呈现',withV:'UWC International · 常熟世界联合学院 · 香港李宝椿联合世界书院',aUp2:'UWC 在四大洲设有 18 所学校与学院，学生来自 150 多个国家。',aNs:'诺亚与您，意义不仅止于财富。',navLots:'拍品',navReg:'预登记',navDon:'捐赠拍品',navAdmin:'后台',kicker:'UWC × NOAH 慈善晚宴拍卖',fDate:'日期',vDate:'2027年1月19日',fVenue:'地点',vVenue:'香港嘉里酒店',fLots:'拍品',vLots:'六件珍藏',ctaView:'浏览拍品',ctaDon:'捐赠拍品',capHero:'拍品 6　井上萬二　青白瓷阳刻蔷薇纹花瓶',
  bar1:'慈善晚宴拍卖',bar2:'日本艺术珍藏',bar3:'香港 · 2027年1月19日',bar4:'善款支持世界联合学院',saleH:'日本艺术珍藏',saleP:'六件来自诺亚的捐赠拍品，涵盖书画、漆艺与陶瓷，其中三件出自日本人间国宝之手。点击图片可查看完整解说。',
  regK:'晚宴前预登记',regH:'预登记竞投意向',regP:'对某件拍品感兴趣？欢迎在晚宴前预先登记。登记不构成出价承诺，团队会在拍卖前与您联系，介绍拍品详情与竞投安排。',s1:'选择感兴趣的拍品，留下称呼与联系方式',s2:'团队在晚宴前与您确认竞投方式',s3:'1月19日晚宴现场举牌，或委托竞投',
  guestK:'宾客登记',regFormH:'通过企业微信收集表登记',regFormP:'用微信即可打开填写，约一分钟。',openReg:'打开登记表',openDon:'打开捐赠登记表',soon:'登记表即将开放',staffRegK:'同事代客户登记 · 仅诺亚同事可见',lName:'客户称呼',lContact:'联系方式（电话 / 微信 / 邮箱）',lLots:'感兴趣的拍品',lNote:'备注（心理价位、竞投方式等，可不填）',submitReg:'提交登记',
- donK:'拍品征集',donH:'捐赠拍品，托举一张船票',donP1:'本场拍卖的全部拍品均来自爱心捐赠。如果您愿意捐出一件藏品，或一段只能亲身经历的时光，欢迎登记。团队会与您联系，评估并确认是否收录入本场图录。',donP2:'捐赠人可选择以真实姓名或匿名方式列于图录。',c1:'艺术与收藏',c1d:'书画、器物、工艺、珠宝腕表',c2:'体验与权益',c2d:'私宴、旅行、演出、导览、课程',c3:'其他心意',c3d:'与教育、青年或远行相关的物品',
+ donK:'拍品征集',donH:'捐赠拍品，\n托举一张船票',donP1:'本场拍卖的全部拍品均来自爱心捐赠。如果您愿意捐出一件藏品，或一段只能亲身经历的时光，欢迎登记。团队会与您联系，评估并确认是否收录入本场图录。',donP2:'捐赠人可选择以真实姓名或匿名方式列于图录。',c1:'艺术与收藏',c1d:'书画、器物、工艺、珠宝腕表',c2:'体验与权益',c2d:'私宴、旅行、演出、导览、课程',c3:'其他心意',c3d:'与教育、青年或远行相关的物品',
  donorK:'捐赠人登记',donFormP:'请准备：捐赠人姓名（可匿名）、联系方式、拍品照片与简介。',staffDonK:'同事代捐赠人登记 · 仅诺亚同事可见',dName:'捐赠人姓名',dAnon:'图录中以匿名列示',dTitle:'拍品名称',dType:'类型',o1:'实物 · 艺术与收藏',o2:'权益 · 体验与服务',o3:'其他',dDesc:'拍品简介（来历、作者、尺寸、权益内容与有效期等）',dValue:'参考价值（港币，可不填）',dPhotos:'拍品照片（可多张）',submitDon:'提交捐赠登记',
  aU:'关于 UWC',aUp:'世界联合学院（UWC）是一所全球性的教育组织，通过跨文化的学习与生活，培养具有同理心、责任感与全球视野的青年，推动更和平、包容与可持续的世界。',aN:'关于诺亚',aNp:'诺亚控股（NOAH）创立于 2005 年，连接全球卓越财富管理机构，服务全球富而有爱的华人家族，以长期主义推动财富向善，支持教育、人才与社会的长期发展。',
  admH:'后台',admP:'仅页面所有者与编辑可见。此处汇总同事在本页代登记的记录；宾客通过企业微信收集表提交的记录，在收集表的汇总表中查看。',copy:'复制为表格',loading:'正在读取…',privacy:'所提交信息仅用于本次慈善晚宴的拍品征集与竞投联络。',
  lot:'拍品',view:'查看详情',reg:'预登记这件拍品',bid:'起拍价',tba:'待公布',artist:'作者',period:'年代',medium:'材质',notes:'作品解说',close:'关闭',prev:'上一件',next:'下一件',
  needReg:'请填写客户称呼与联系方式',needLot:'请至少选择一件拍品',sending:'提交中…',okReg:'已提交，后台已收到这条登记。',okDon:'已提交，后台已收到这条捐赠登记。',fail:'提交未成功，请稍后再试',needDon:'请填写联系方式、拍品名称与简介',uploading:'正在上传照片',
  tRegs:'预登记',tDons:'捐赠登记',empty:'还没有登记记录。',hTime:'时间',hClient:'客户',hContact:'联系方式',hLots:'感兴趣拍品',hNote:'备注',hBy:'登记同事',hStatus:'状态',hDonor:'捐赠人',hItem:'拍品',hDesc:'简介',hPhotos:'照片',anon:'匿名列示',colleague:'同事',saved:'状态已更新',copied:'已复制，可直接粘贴到 Excel',noCopy:'浏览器未允许复制',readFail:'读取失败'},
-en:{navLots:'Lots',navReg:'Register',navDon:'Donate',navAdmin:'Back office',kicker:'UWC × NOAH Charity Evening Sale',fDate:'Date',vDate:'19 January 2027',fVenue:'Venue',vVenue:'Kerry Hotel Hong Kong',fLots:'Lots',vLots:'Six works',ctaView:'View the lots',ctaDon:'Donate a lot',capHero:'Lot 6　Inoue Manji　Vase with Relief Rose Design',
+en:{navEv:'The Evening',evK:'The evening & its vision',evH:'All aboard, for the next generation',evV:'Every dream deserves a place on board.',evP1:'On 19 January 2027, NOAH and United World Colleges (UWC) host the charity gala “All Aboard” at Kerry Hotel Hong Kong. The evening supports UWC’s global education for young people — students from many countries, cultures and backgrounds who learn and live together, and learn to understand one another.',evP2:'NOAH takes its name from the ark: build the vessel before the rain. On this evening we hope to pass that meaning on to the next generation — every flag, every language, one vessel.',evP3:'The evening brings together student and alumni stories, a charity auction, scholarship initiatives and collective impact giving. Every paddle raised and every lot donated helps a young person on board.',n1:'UWC schools and colleges on four continents',n2:'countries UWC students come from',n3:'UWC partners presenting the evening',pgK:'The programme',p1:'Welcome reception',p2:'Gala dinner',p3:'Student and alumni stories',p4:'Charity auction',p5:'Scholarship initiatives',p6:'Collective impact giving',withK:'In collaboration with',withV:'UWC International · UWC Changshu China · Li Po Chun UWC of Hong Kong',aUp2:'UWC has 18 schools and colleges on four continents, with students from over 150 countries.',aNs:'With NOAH, it is about more than wealth.',navLots:'Lots',navReg:'Register',navDon:'Donate',navAdmin:'Back office',kicker:'UWC × NOAH Charity Evening Sale',fDate:'Date',vDate:'19 January 2027',fVenue:'Venue',vVenue:'Kerry Hotel Hong Kong',fLots:'Lots',vLots:'Six works',ctaView:'View the lots',ctaDon:'Donate a lot',capHero:'Lot 6　Inoue Manji　Vase with Relief Rose Design',
  bar1:'Charity Evening Sale',bar2:'Selected Japanese Art',bar3:'Hong Kong · 19 January 2027',bar4:'In support of UWC',saleH:'Selected Japanese Art',saleP:'Six works donated by NOAH — calligraphy, lacquer and ceramics, three of them by Living National Treasures of Japan. Select an image to read the full note.',
  regK:'Before the evening',regH:'Register your interest',regP:'Interested in a lot? Register before the evening. Registration is not a commitment to bid; our team will be in touch before the sale with details and bidding arrangements.',s1:'Choose the lots you are interested in and leave your contact details',s2:'Our team confirms your bidding arrangements before the evening',s3:'Bid in the room on 19 January, or leave a commission bid',
  guestK:'For guests',regFormH:'Register via WeCom form',regFormP:'Opens in WeChat and takes about a minute.',openReg:'Open the form',openDon:'Open the donation form',soon:'Form opening soon',staffRegK:'Register for a client · NOAH colleagues only',lName:'Client name',lContact:'Contact (phone / WeChat / email)',lLots:'Lots of interest',lNote:'Notes (price in mind, bidding method — optional)',submitReg:'Submit',
